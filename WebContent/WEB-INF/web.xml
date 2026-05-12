@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <display-name>2BL23CS178-UserPreferenceSaver</display-name>
+
+    <!-- Default welcome page -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+    <!-- Servlet declaration -->
+    <servlet>
+        <servlet-name>PreferenceServlet</servlet-name>
+        <servlet-class>com.varada.PreferenceServlet</servlet-class>
+    </servlet>
+
+    <!-- URL mapping for the servlet -->
+    <servlet-mapping>
+        <servlet-name>PreferenceServlet</servlet-name>
+        <url-pattern>/PreferenceServlet</url-pattern>
+    </servlet-mapping>
+
+</web-app>

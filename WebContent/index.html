@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Preference Saver</title>
+
+    <!-- Internal CSS for styling the preference form page -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f0fe 0%, #f5f0ff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Card container for the form */
+        .preference-card {
+            background-color: #ffffff;
+            padding: 42px 48px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            width: 430px;
+            max-width: 92%;
+        }
+
+        /* Heading */
+        .preference-card h1 {
+            text-align: center;
+            color: #1a1a2e;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        /* Subtitle below heading */
+        .preference-card .tagline {
+            text-align: center;
+            color: #6c757d;
+            font-size: 13px;
+            margin-bottom: 32px;
+        }
+
+        /* Each form field wrapper */
+        .field {
+            margin-bottom: 24px;
+        }
+
+        /* Labels for dropdowns */
+        .field label {
+            display: block;
+            font-weight: 600;
+            color: #2d3436;
+            margin-bottom: 7px;
+            font-size: 14px;
+            letter-spacing: 0.2px;
+        }
+
+        /* Styled dropdown select */
+        .field select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #495057;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+            appearance: none;
+        }
+
+        .field select:focus {
+            outline: none;
+            border-color: #6c63ff;
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.12);
+        }
+
+        /* Submit button */
+        .save-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #6c63ff;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 6px;
+            letter-spacing: 0.3px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .save-btn:hover {
+            background-color: #5a52d5;
+        }
+
+        .save-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Bottom note */
+        .note {
+            text-align: center;
+            margin-top: 18px;
+            color: #adb5bd;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main form card -->
+    <div class="preference-card">
+        <h1>&#127912; User Preference Saver</h1>
+        <p class="tagline">Pick your display preferences below</p>
+
+        <!-- Form posts to PreferenceServlet -->
+        <form action="PreferenceServlet" method="post">
+
+            <!-- Background colour dropdown -->
+            <div class="field">
+                <label for="bgColor">Background Colour</label>
+                <select id="bgColor" name="bgColor" required>
+                    <option value="" disabled selected>-- Choose a colour --</option>
+                    <option value="White">White</option>
+                    <option value="LightBlue">Light Blue</option>
+                    <option value="LightGreen">Light Green</option>
+                    <option value="Yellow">Yellow</option>
+                    <option value="Pink">Pink</option>
+                </select>
+            </div>
+
+            <!-- Font size dropdown -->
+            <div class="field">
+                <label for="fontSize">Font Size</label>
+                <select id="fontSize" name="fontSize" required>
+                    <option value="" disabled selected>-- Choose a size --</option>
+                    <option value="Small">Small</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Large">Large</option>
+                </select>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="save-btn">Save Preferences</button>
+        </form>
+
+        <p class="note">Powered by HttpSession &middot; Varada Hakkapakki</p>
+    </div>
+
+</body>
+</html>
